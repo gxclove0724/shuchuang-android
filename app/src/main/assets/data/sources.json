@@ -6,8 +6,8 @@
       "count": 4193,
       "source": "OurAirports",
       "url": "https://ourairports.com/data/",
-      "license": "Public domain (per OurAirports data terms)",
-      "note": "Only airports marked scheduled_service=yes and with IATA code; static reference data, not live operational status."
+      "license": "Unlicense (public domain dedication)",
+      "note": "OurAirports repository states the data downloads are updated daily; included records are scheduled_service=yes with an IATA code. Static offline snapshot, not live operational status."
     },
     "airlines": {
       "count": 1255,
