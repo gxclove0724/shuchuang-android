@@ -57,8 +57,7 @@ class MainActivity : Activity() {
         web.setBackgroundColor(android.graphics.Color.rgb(244, 247, 252))
         setContentView(web)
         val filter = IntentFilter(DownloadManager.ACTION_DOWNLOAD_COMPLETE)
-        if (Build.VERSION.SDK_INT >= 33) registerReceiver(downloadReceiver, filter, Context.RECEIVER_NOT_EXPORTED)
-        else @Suppress("DEPRECATION") registerReceiver(downloadReceiver, filter)
+        if (Build.VERSION.SDK_INT >= 33) {\n            registerReceiver(downloadReceiver, filter, Context.RECEIVER_NOT_EXPORTED)\n        } else {\n            @Suppress("DEPRECATION")\n            registerReceiver(downloadReceiver, filter)\n        }
         receiverRegistered = true
         if (savedInstanceState == null) web.loadUrl("file:///android_asset/index.html") else web.restoreState(savedInstanceState)
     }
