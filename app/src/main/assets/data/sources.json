@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-18T17:49:59.243Z",
+  "datasets": {
+    "airports": {
+      "count": 4193,
+      "source": "OurAirports",
+      "url": "https://ourairports.com/data/",
+      "license": "Public domain (per OurAirports data terms)",
+      "note": "Only airports marked scheduled_service=yes and with IATA code; static reference data, not live operational status."
+    },
+    "airlines": {
+      "count": 1255,
+      "source": "OpenFlights",
+      "url": "https://openflights.org/data.php",
+      "license": "ODbL 1.0",
+      "note": "Snapshot field active=Y; may contain outdated operator status. Attribution and share-alike obligations apply."
+    },
+    "aircraft": {
+      "count": 246,
+      "source": "OpenFlights",
+      "url": "https://openflights.org/data.php",
+      "license": "ODbL 1.0",
+      "note": "Aircraft type names and IATA/ICAO designators only; no range, seating, or performance claims."
+    }
+  }
+}
