@@ -3,7 +3,7 @@
   "generatedAt": "2026-12-18T17:49:59.243Z",
   "datasets": {
     "airports": {
-      "count": 4193,
+      "count": 4134,
       "source": "OurAirports",
       "url": "https://ourairports.com/data/",
       "license": "Unlicense (public domain dedication)",
