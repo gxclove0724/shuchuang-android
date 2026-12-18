@@ -16,6 +16,10 @@ import android.webkit.WebView
 import android.webkit.WebViewClient
 import java.net.HttpURLConnection
 import java.net.URL
+import java.net.CookieHandler
+import java.net.CookieManager
+import java.net.CookiePolicy
+import java.net.URLEncoder
 import org.json.JSONObject
 import kotlin.concurrent.thread
 
@@ -149,6 +153,90 @@ class MainActivity : Activity() {
                     web.evaluateJavascript("window.onUpdateError('无法开始下载')", null)
                 }
             }
+        }
+
+        @JavascriptInterface
+        fun queryTickets(fromCode: String, toCode: String, date: String) {
+            thread {
+                try {
+                    val result = fetch12306Tickets(fromCode, toCode, date)
+                    val payload = JSONObject.quote(result)
+                    runOnUiThread { web.evaluateJavascript("window.onRailQueryResult($payload)", null) }
+                } catch (e: Exception) {
+                    val message = JSONObject.quote("12306 查询暂不可用：" + (e.message ?: "请稍后重试"))
+                    runOnUiThread { web.evaluateJavascript("window.onRailQueryError($message)", null) }
+                }
+            }
+        }
+    }
+
+    private fun fetch12306Tickets(fromCode: String, toCode: String, date: String): String {
+        require(fromCode.matches(Regex("[A-Z]{3}")) && toCode.matches(Regex("[A-Z]{3}"))) { "车站代码无效" }
+        require(date.matches(Regex("\\d{4}-\\d{2}-\\d{2}"))) { "请选择有效日期" }
+        val previousCookieHandler = CookieHandler.getDefault()
+        val cookieManager = CookieManager(null, CookiePolicy.ACCEPT_ALL)
+        CookieHandler.setDefault(cookieManager)
+        try {
+            val initUrl = "https://kyfw.12306.cn/otn/leftTicket/init?linktypeid=dc"
+            fun get(url: String, referer: String): String {
+                val connection = URL(url).openConnection() as HttpURLConnection
+                connection.requestMethod = "GET"
+                connection.connectTimeout = 15000
+                connection.readTimeout = 20000
+                connection.instanceFollowRedirects = true
+                connection.setRequestProperty("User-Agent", "Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 Chrome/124.0 Mobile Safari/537.36")
+                connection.setRequestProperty("Accept", "application/json,text/javascript,*/*;q=0.8")
+                connection.setRequestProperty("Accept-Language", "zh-CN,zh;q=0.9,en;q=0.8")
+                connection.setRequestProperty("Referer", referer)
+                try {
+                    val status = connection.responseCode
+                    val stream = if (status in 200..299) connection.inputStream else connection.errorStream
+                    val body = stream?.bufferedReader(Charsets.UTF_8)?.use { it.readText() } ?: ""
+                    if (status !in 200..299) throw IllegalStateException("12306 返回 HTTP $status")
+                    return body
+                } finally {
+                    connection.disconnect()
+                }
+            }
+            get(initUrl, "https://www.12306.cn/index/")
+            val params = "leftTicketDTO.train_date=" + URLEncoder.encode(date, "UTF-8") +
+                "&leftTicketDTO.from_station=" + URLEncoder.encode(fromCode, "UTF-8") +
+                "&leftTicketDTO.to_station=" + URLEncoder.encode(toCode, "UTF-8") +
+                "&purpose_codes=ADULT"
+            val body = get("https://kyfw.12306.cn/otn/leftTicket/queryG?$params", initUrl)
+            val root = JSONObject(body)
+            if (!root.optBoolean("status")) {
+                val messages = root.optJSONArray("messages")
+                val detail = if (messages != null && messages.length() > 0) messages.optString(0) else "12306 未返回可用查询结果"
+                throw IllegalStateException(detail)
+            }
+            val data = root.optJSONObject("data") ?: throw IllegalStateException("12306 返回数据格式异常")
+            val sourceRows = data.optJSONArray("result") ?: JSONArray()
+            val stationMap = data.optJSONObject("map") ?: JSONObject()
+            val output = JSONArray()
+            fun field(parts: List<String>, index: Int): String = parts.getOrNull(index)?.takeIf { it.isNotBlank() } ?: "—"
+            for (i in 0 until sourceRows.length()) {
+                val parts = sourceRows.optString(i).split("|")
+                if (parts.size < 33) continue
+                val item = JSONObject()
+                item.put("train", field(parts, 3))
+                item.put("from", stationMap.optString(field(parts, 6), field(parts, 6)))
+                item.put("to", stationMap.optString(field(parts, 7), field(parts, 7)))
+                item.put("depart", field(parts, 8))
+                item.put("arrive", field(parts, 9))
+                item.put("duration", field(parts, 10))
+                item.put("secondClass", field(parts, 30))
+                item.put("firstClass", field(parts, 31))
+                item.put("business", field(parts, 32))
+                item.put("softSleeper", field(parts, 23))
+                item.put("hardSleeper", field(parts, 28))
+                item.put("hardSeat", field(parts, 29))
+                item.put("noSeat", field(parts, 26))
+                output.put(item)
+            }
+            return output.toString()
+        } finally {
+            CookieHandler.setDefault(previousCookieHandler)
         }
     }
 
