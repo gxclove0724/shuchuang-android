@@ -22,6 +22,14 @@
       "url": "https://openflights.org/data.php",
       "license": "ODbL 1.0",
       "note": "Aircraft type names and IATA/ICAO designators only; no range, seating, or performance claims."
+    },
+    "railStations": {
+      "count": 3423,
+      "source": "China Railway 12306 public station-name resource",
+      "url": "https://kyfw.12306.cn/otn/resources/js/framework/station_name.js",
+      "retrievedAt": "2026-12-18T17:54:00.339Z",
+      "license": "No explicit open-data licence identified",
+      "note": "Station names, pinyin, city mapping and station telecodes copied from the publicly served 12306 station directory. This is a static snapshot, not an officially documented developer API; reuse/redistribution terms should be checked before public redistribution."
     }
   }
 }
