@@ -2,9 +2,10 @@ name: Build Android APK
 on:
   push:
     branches: [main]
+    tags: ['v*']
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -22,12 +23,22 @@ jobs:
         with:
           path: ~/.android/debug.keystore
           key: shuchuang-debug-signing-v1
-      - name: Build debug APK
+      - name: Build APK
         run: gradle --no-daemon assembleDebug
-      - name: Upload APK
+      - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: shuchuang-android-debug
           path: app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 30
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          name: 枢创 ${{ github.ref_name }}
+          body: |
+            ## 本次更新
+            - 更新应用界面与功能
+            - 查看“我的”页面获取完整更新日志
+          files: app/build/outputs/apk/debug/app-debug.apk
