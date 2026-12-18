@@ -10,7 +10,7 @@
       "note": "OurAirports repository states the data downloads are updated daily; included records are scheduled_service=yes with an IATA code. Static offline snapshot, not live operational status."
     },
     "airlines": {
-      "count": 1255,
+      "count": 1253,
       "source": "OpenFlights",
       "url": "https://openflights.org/data.php",
       "license": "ODbL 1.0",
