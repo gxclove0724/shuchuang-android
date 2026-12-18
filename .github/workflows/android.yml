@@ -17,11 +17,6 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
-      - name: Prepare official logo assets
-        run: |
-          base64 -d app/src/main/assets/logo.png.b64 > app/src/main/assets/logo.png
-          mkdir -p app/src/main/res/drawable-nodpi
-          cp app/src/main/assets/logo.png app/src/main/res/drawable-nodpi/shuchuang_logo.png
       - name: Build debug APK
         run: gradle --no-daemon assembleDebug
       - name: Upload APK
