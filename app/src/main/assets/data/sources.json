@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-20T01:00:00Z",
+  "generatedAt": "2026-12-20T02:15:00Z",
   "datasets": {
     "airports": {
       "count": 4134,
@@ -45,6 +45,14 @@
       "url": "https://www.china-railway.com.cn/",
       "license": "Factual line names; no third-party route geometry or protected images imported",
       "note": "329 distinct name records after exact-name deduplication: 176 classified as high-speed/passenger-dedicated/intercity/rapid, 152 conventional, and 1 unresolved. Twelve clearly mislabelled records containing 高速/高铁/客运专线/城际 keywords were corrected by name-based screening. This is a working inventory, not a certified count of all Chinese railway lines. Route endpoints, mileage, operating status, opening dates, speed grades and official classifications remain unverified unless separately sourced. User-supplied names are preserved; inclusion is not official confirmation."
+    },
+    "railStationInfrastructure": {
+      "count": 1,
+      "source": "Published technical book; OpenStreetMap used for cross-check only",
+      "url": "https://www.openstreetmap.org/node/539260172",
+      "retrievedAt": "2026-12-19T18:08:36Z",
+      "license": "Station facts cited from a published book; OSM-derived mapping identifiers and observations under ODbL",
+      "note": "Only Beijing South (VNP) currently has a recorded station-platform/track count: 13 platforms and 24 tracks, cited to 《北京奥运交通丛书之四——北京奥运交通建设》, People's Communications Press, 2010, p.97. OSM platform object labels 1–24 are cross-check evidence, not the basis for counting platforms/tracks. Other stations remain unverified; do not infer counts from OSM way counts."
     }
   }
 }
