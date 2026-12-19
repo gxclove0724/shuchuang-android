@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-20T00:00:00Z",
+  "generatedAt": "2026-12-20T01:00:00Z",
   "datasets": {
     "airports": {
       "count": 4134,
@@ -44,7 +44,7 @@
       "source": "User-supplied railway line lists plus 20 previously curated directory records",
       "url": "https://www.china-railway.com.cn/",
       "license": "Factual line names; no third-party route geometry or protected images imported",
-      "note": "329 distinct name records after exact-name deduplication: 164 classified as high-speed/passenger-dedicated/intercity/rapid, 164 conventional, and 1 classification conflict. This is an expanded working inventory, not a certified count of all Chinese railway lines. Route endpoints, mileage, operating status, opening dates and official classifications remain unverified unless separately sourced. User-supplied names are preserved; do not interpret inclusion as official confirmation."
+      "note": "329 distinct name records after exact-name deduplication: 176 classified as high-speed/passenger-dedicated/intercity/rapid, 152 conventional, and 1 unresolved. Twelve clearly mislabelled records containing 高速/高铁/客运专线/城际 keywords were corrected by name-based screening. This is a working inventory, not a certified count of all Chinese railway lines. Route endpoints, mileage, operating status, opening dates, speed grades and official classifications remain unverified unless separately sourced. User-supplied names are preserved; inclusion is not official confirmation."
     }
   }
 }
