@@ -208,10 +208,10 @@ class MainActivity : Activity() {
             val root = JSONObject(body)
             if (!root.optBoolean("status")) {
                 val messages = root.optJSONArray("messages")
-                val detail = if (messages != null && messages.length() > 0) messages.optString(0) else "12306 未返回可用查询结果"
+                val detail = if (messages != null && messages.length() > 0) messages.optString(0) else "暂未返回可用车次"
                 throw IllegalStateException(detail)
             }
-            val data = root.optJSONObject("data") ?: throw IllegalStateException("12306 返回数据格式异常")
+            val data = root.optJSONObject("data") ?: throw IllegalStateException("车次数据格式异常")
             val sourceRows = data.optJSONArray("result") ?: JSONArray()
             val stationMap = data.optJSONObject("map") ?: JSONObject()
             val output = JSONArray()
