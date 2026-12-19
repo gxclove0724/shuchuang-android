@@ -22,8 +22,19 @@
 /* 1.0.7.0 station yard schematic */
 .yard-schematic{margin:16px 0 8px;border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--card);overflow:hidden}.yard-schematic-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.yard-schematic-head b{font-size:14px}.yard-schematic-head small{font-size:10px;color:var(--muted)}.yard-schematic-group{padding:9px 0 12px;border-top:1px solid var(--line)}.yard-schematic-group-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.yard-schematic-group-title b{font-size:12px}.yard-schematic-group-title small{font-size:11px;color:var(--muted)}.yard-platform-band{padding:7px 9px;margin:5px 0 7px;border:1px solid #b8c5d3;background:#f2f5f8;color:#52647a;font-size:10px;border-radius:3px}.yard-track{height:23px;display:flex;align-items:center;gap:9px;padding:0 3px}.yard-track-no{width:20px;font-size:10px;color:var(--muted);font-variant-numeric:tabular-nums}.yard-track i{height:3px;flex:1;background:#9da8b3;border-radius:0;display:block}.yard-track-name{font-size:10px;color:var(--muted);width:28px}.yard-schematic-empty{padding:14px;text-align:center;color:var(--muted);font-size:12px;background:var(--soft,#f3f7fc);border-radius:9px}
 
-/* 1.0.7.1 platform and mainline diagram */
-.yard-legend{display:flex;gap:14px;flex-wrap:wrap;margin:7px 0 13px;color:var(--muted);font-size:10px}.yard-legend span{display:flex;align-items:center;gap:5px}.yard-legend i{display:inline-block;width:18px;height:4px}.legend-platform{height:9px!important;border:1px solid #9aabba;background:#edf2f7}.legend-mainline{background:#43834e}.legend-track{background:#9da8b3}.yard-interleaved-layout{display:flex;flex-direction:column;gap:5px;padding:8px 0}.yard-platform-inline{display:flex;align-items:center;gap:10px;padding:4px 12px 4px 42px;border-left:3px solid #d5a64a;background:#fffaf0;border-radius:7px}.yard-platform-inline .yard-platform-card{min-width:48px}.yard-platform-edge{font-size:11px;color:#9a6b20}.yard-platform-list{display:flex;gap:7px;flex-wrap:wrap;margin:8px 0 10px}.yard-platform-card{min-width:52px;padding:7px 9px;border:1px solid #b8c5d3;background:#f2f5f8;border-radius:3px;text-align:center;color:#52647a}.yard-platform-card b{display:block;font:12px ui-monospace,monospace}.yard-platform-card small{display:block;font-size:9px;margin-top:2px}.yard-track-row{height:27px;display:grid;grid-template-columns:25px minmax(30px,1fr) 42px minmax(30px,auto);align-items:center;gap:7px;padding:0 3px}.yard-track-row>i{height:4px;background:#9da8b3;display:block;border-radius:0}.yard-track-row.is-mainline>i{height:5px;background:#43834e}.yard-track-row.is-mainline .yard-track-label{color:#397648;font-weight:700}.yard-track-row small{font-size:9px;color:var(--muted);text-align:right}.yard-track-label{font-size:10px;color:var(--muted)}.yard-schematic-note{margin:10px 0 0;font-size:10px;line-height:1.6;color:var(--muted)}
+/* 1.0.7.2 simple track-and-platform rows */
+.yard-legend{display:flex;gap:14px;flex-wrap:wrap;margin:7px 0 13px;color:var(--muted);font-size:10px}.yard-legend span{display:flex;align-items:center;gap:5px}.yard-legend i{display:inline-block;width:18px;height:8px;border-radius:2px}.legend-platform{border:1px solid #6aa9e8;background:#a9d8ff}.legend-mainline{background:#16a34a}.legend-track{background:#a1a1aa}
+.yard-interleaved-layout{display:flex;flex-direction:column;gap:5px;padding:7px 0}
+.yard-track-row{display:grid;grid-template-columns:28px minmax(0,1fr);align-items:center;gap:8px;min-height:29px}
+.yard-track-no{font-size:12px;color:var(--ink);font-variant-numeric:tabular-nums}
+.yard-track-bar{height:25px;min-width:0;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 10px;border:1px solid #a1a1aa;background:#e5e7eb;border-radius:4px;color:#303846}
+.yard-track-row.is-mainline .yard-track-bar{border-color:#159447;background:#16a34a;color:#fff}
+.yard-track-label{font-size:11px;font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.yard-track-direction{font-size:10px;white-space:nowrap;flex:none}
+.yard-platform-row{display:grid;grid-template-columns:28px minmax(0,1fr);align-items:center;gap:8px;min-height:34px}
+.yard-platform-no{font-size:10px;color:var(--muted)}
+.yard-platform-bar{min-height:30px;display:flex;align-items:center;justify-content:center;padding:4px 10px;border:1px solid #65a9ed;background:#a9d8ff;border-radius:4px;color:#17324d;font-size:12px;font-weight:600}
+.yard-schematic-note{margin:10px 0 0;font-size:10px;line-height:1.6;color:var(--muted)}
 </style></head><body>
 <main id="home-screen" class="home-screen"><div class="home-brand"><svg class="home-logo" viewBox="0 0 108 108" role="img" aria-label="枢创标志"><rect width="108" height="108" fill="#fff"/><path fill="#075BE8" d="M34 10h9v79l-9 9z"/><path fill="#28B83D" d="M10 29h38v7H10z"/><path fill="#08B8D6" d="M5 74 34 43v9L15 74z"/><path fill="#10B8C6" d="m50 81 8-8v17l-8 8z"/><path fill="#10B8D6" d="m44 45 5 5v12l-5-5z"/><path fill="#FF7900" d="M50 17h49L59 60V50l26-23H57v47l-7 7z"/><path fill="#6936D4" d="m76 53 5-5 19 20-6 6z"/><path fill="#F12D25" d="M59 71h41l-6 6H59z"/></svg><div><h1>枢创</h1><p>选择你要使用的板块</p></div></div><div class="choice-list"><button class="choice-card railway-choice" onclick="openSection('railway')"><span class="choice-symbol">🚄</span><span class="choice-copy"><b>铁路板块</b><small>线路 · 车辆 · 车次 · 铁路百科</small></span><span class="choice-arrow">›</span></button><button class="choice-card aviation-choice" type="button" disabled aria-disabled="true"><span class="choice-symbol">✈</span><span class="choice-copy"><b>航空板块（暂未开放）</b><small>铁路板块完善中，航空板块暂时锁定</small></span><span class="choice-arrow">🔒</span></button><button class="choice-card pending-choice" onclick="openSection(&quot;coming&quot;)"><span class="choice-symbol">＋</span><span class="choice-copy"><b>敬请期待</b><small>更多板块，后续开放</small></span><span class="choice-arrow">›</span></button></div><div class="home-foot">SHUCHUANG · 枢创</div></main><div id="railway-app" hidden><header class="header"><button class="outline back-home" onclick="openSection('home')">‹ 返回主页</button><div class="brand"><svg class="logo" viewBox="0 0 108 108" role="img" aria-label="枢创标志"><rect width="108" height="108" fill="#fff"/><path fill="#075BE8" d="M34 10h9v79l-9 9z"/><path fill="#28B83D" d="M10 29h38v7H10z"/><path fill="#08B8D6" d="M5 74 34 43v9L15 74z"/><path fill="#10B8C6" d="m50 81 8-8v17l-8 8z"/><path fill="#10B8D6" d="m44 45 5 5v12l-5-5z"/><path fill="#FF7900" d="M50 17h49L59 60V50l26-23H57v47l-7 7z"/><path fill="#6936D4" d="m76 53 5-5 19 20-6 6z"/><path fill="#F12D25" d="M59 71h41l-6 6H59z"/></svg><div><b>枢创</b><small>RAILWAY EXPLORER</small></div></div><span class="tag">铁路资料库</span></header>
 <section class="hero"><div class="eyebrow">CHINA RAILWAY KNOWLEDGE</div><h1>探索中国铁路，<em>连接中国。</em></h1><p>聚焦中国铁路线路、车辆与车次资料。</p><div class="search"><span>⌕</span><input id="q" placeholder="搜索线路、车辆、车次或车站"><button class="primary" onclick="search()">搜索</button></div><div class="hint">试试：京沪高铁、复兴号、新干线</div></section>
@@ -171,32 +182,40 @@ function renderYardSchematic(info){
  if(!info||!Number.isFinite(info.trackCount)||info.trackCount<1)return '<div class="yard-schematic-empty">暂无可展示的站场股道资料</div>';
  const groups=Array.isArray(info.yardBreakdown)&&info.yardBreakdown.length?info.yardBreakdown:[{name:'全站股道',trackCount:info.trackCount,platformCount:info.platformCount}];
  let offset=0;
- const parsePlatformNumbers=(value,count)=>{if(Array.isArray(value))return value.map(String);if(typeof value==='string'){const m=value.match(/^(\d+)\s*[—-]\s*(\d+)$/);if(m){const lo=Number(m[1]),hi=Number(m[2]);if(hi>=lo&&hi-lo<80)return Array.from({length:hi-lo+1},(_,i)=>String(lo+i));}const nums=value.match(/\d+/g);if(nums)return nums;}return Array.from({length:Math.min(Number(count)||0,30)},(_,i)=>String(i+1));};
- return '<div class="yard-schematic"><div class="yard-schematic-head"><b>站场结构示意</b><small>站台 · 正线 · 股道编号</small></div><div class="yard-legend"><span><i class="legend-platform"></i>站台</span><span><i class="legend-mainline"></i>正线</span><span><i class="legend-track"></i>其他股道</span></div>'+groups.map(g=>{
+ const parsePlatformNumbers=(value,count)=>{
+  if(Array.isArray(value))return value.map(String);
+  if(typeof value==='string'){
+   const m=value.match(/^(\\d+)\\s*[—-]\\s*(\\d+)$/);
+   if(m){const lo=Number(m[1]),hi=Number(m[2]);if(hi>=lo&&hi-lo<80)return Array.from({length:hi-lo+1},(_,i)=>String(lo+i));}
+   const nums=value.match(/\\d+/g);if(nums)return nums;
+  }
+  return Array.from({length:Math.min(Number(count)||0,30)},(_,i)=>String(i+1));
+ };
+ return '<div class="yard-schematic"><div class="yard-schematic-head"><b>站场结构示意</b><small>灰色股道 · 蓝色站台 · 绿色正线</small></div><div class="yard-legend"><span><i class="legend-platform"></i>站台</span><span><i class="legend-mainline"></i>正线</span><span><i class="legend-track"></i>普通股道</span></div>'+groups.map(g=>{
   const count=Math.max(0,Math.min(Number(g.trackCount)||0,80));
-  const start=offset+1;offset+=count;
+  const startNo=offset+1;offset+=count;
   const platformIds=parsePlatformNumbers(g.platformNumbers,g.platformCount);
   const tracks=Array.isArray(g.tracks)?g.tracks:[];
   const sequence=Array.isArray(g.yardSequence)?g.yardSequence:null;
   const trackMarkup=(t,i)=>{
-   const no=String(t.number||start+i).padStart(2,'0');const main=t.role==='mainline';
-   return '<div class="yard-track-row '+(main?'is-mainline':'')+'"><span class="yard-track-no">'+scEsc(no)+'</span><i></i><span class="yard-track-label">'+scEsc(t.lineName||(main?'正线':'股道'))+'</span><small>'+scEsc(t.direction||'')+'</small></div>';
+   const no=String(t.number||startNo+i).padStart(2,'0');
+   const main=t.role==='mainline';
+   return '<div class="yard-track-row '+(main?'is-mainline':'')+'"><span class="yard-track-no">'+scEsc(no)+'</span><div class="yard-track-bar"><span class="yard-track-label">'+scEsc(t.lineName||(main?'正线':'普通股道'))+'</span>'+(main&&t.direction?'<span class="yard-track-direction">'+scEsc(t.direction)+'</span>':'')+'</div></div>';
   };
-  const platformMarkup=(p)=>'<div class="yard-platform-inline"><span class="yard-platform-card"><b>'+scEsc(String(p).padStart?String(p).padStart(2,'0'):p)+'</b><small>站台</small></span><span class="yard-platform-edge">站台区域</span></div>';
-  let interleaved='';
+  const platformMarkup=(p)=>'<div class="yard-platform-row"><span class="yard-platform-no">站台</span><div class="yard-platform-bar">'+scEsc(String(p).padStart(2,'0'))+'站台</div></div>';
+  let rows='';
   if(sequence){
-   interleaved=sequence.map(item=>item.type==='platform'?platformMarkup(item.number):trackMarkup(item,Number(item.index)||0)).join('');
+   rows=sequence.map(item=>item.type==='platform'?platformMarkup(item.number):trackMarkup(item,Number(item.index)||0)).join('');
   }else{
-   const platformSet=new Set(platformIds.map(String));
    const parts=[];
    for(let i=0;i<count;i++){
     parts.push(trackMarkup(tracks[i]||{},i));
     if(i<platformIds.length)parts.push(platformMarkup(platformIds[i]));
    }
-   interleaved=parts.join('');
+   rows=parts.join('');
   }
-  return '<section class="yard-schematic-group"><div class="yard-schematic-group-title"><b>'+scEsc(g.name||'站场分区')+'</b><small>'+scEsc(g.platformCount||0)+'台 · '+count+'线</small></div><div class="yard-interleaved-layout">'+interleaved+'</div></section>';
- }).join('')+'<p class="yard-schematic-note">绿色仅用于资料明确标注的正线；未核实的线路用途以灰色显示。站台与股道的对应关系须有可靠站场资料支持。</p></div>';
+  return '<section class="yard-schematic-group"><div class="yard-schematic-group-title"><b>'+scEsc(g.name||'站场分区')+'</b><small>'+scEsc(g.platformCount||0)+'台 · '+count+'线</small></div><div class="yard-interleaved-layout">'+rows+'</div></section>';
+ }).join('')+'<p class="yard-schematic-note">正线只有在资料明确标注时才显示为绿色。站台与股道分开成行，不互相覆盖；未取得精确站场排列资料时，本图仅作界面示意，不代表真实相邻关系。</p></div>';
 }
 function openStationDetail(s){
  const railway=document.getElementById("railway-app"),page=document.getElementById("station-page");
