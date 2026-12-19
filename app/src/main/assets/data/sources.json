@@ -32,12 +32,12 @@
       "note": "Station names, pinyin, city mapping and station telecodes copied from the publicly served 12306 station directory. This is a static snapshot, not an officially documented developer API; reuse/redistribution terms should be checked before public redistribution."
     },
     "railVehicles": {
-      "count": 26,
+      "count": 88,
       "source": "Wikipedia vehicle model articles",
       "url": "https://zh.wikipedia.org/wiki/Category:%E4%B8%AD%E5%9B%BD%E9%93%81%E8%B7%AF%E6%9C%BA%E8%BD%A6",
-      "retrievedAt": "2026-12-19T15:28:20.054Z",
+      "retrievedAt": "2026-12-19T15:29:48.933Z",
       "license": "CC BY-SA 4.0 for article text; factual model names and classifications are separately identified",
-      "note": "车型级基础目录，含6条内燃机车、12条电力机车、6条动车组及2条客车记录。每条记录保留来源文章链接。摘要为整理性概述；未录入未经核验的现役数量、具体车辆编号、配属和完整性能参数。"
+      "note": "车型目录共88条：首批26条含基础车型摘要；后续扩充62条型号条目，制造厂商、技术参数、具体改型及现役状态仍待权威资料逐项核验。每条保留相应维基百科条目链接。文章文字内容按CC BY-SA 4.0署名-相同方式共享要求处理；不可将未核验字段视为已确认技术数据。"
     }
   }
 }
