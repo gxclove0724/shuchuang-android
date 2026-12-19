@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-18T17:49:59.243Z",
+  "generatedAt": "2026-12-19T15:28:20.050Z",
   "datasets": {
     "airports": {
       "count": 4134,
@@ -30,6 +30,14 @@
       "retrievedAt": "2026-12-18T17:54:00.339Z",
       "license": "No explicit open-data licence identified",
       "note": "Station names, pinyin, city mapping and station telecodes copied from the publicly served 12306 station directory. This is a static snapshot, not an officially documented developer API; reuse/redistribution terms should be checked before public redistribution."
+    },
+    "railVehicles": {
+      "count": 26,
+      "source": "Wikipedia vehicle model articles",
+      "url": "https://zh.wikipedia.org/wiki/Category:%E4%B8%AD%E5%9B%BD%E9%93%81%E8%B7%AF%E6%9C%BA%E8%BD%A6",
+      "retrievedAt": "2026-12-19T15:28:20.054Z",
+      "license": "CC BY-SA 4.0 for article text; factual model names and classifications are separately identified",
+      "note": "车型级基础目录，含6条内燃机车、12条电力机车、6条动车组及2条客车记录。每条记录保留来源文章链接。摘要为整理性概述；未录入未经核验的现役数量、具体车辆编号、配属和完整性能参数。"
     }
   }
 }
