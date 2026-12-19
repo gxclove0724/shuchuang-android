@@ -38,6 +38,13 @@
       "retrievedAt": "2026-12-19T15:31:41.926Z",
       "license": "CC BY-SA 4.0 for article text; factual model names and classifications are separately identified",
       "note": "车型目录共88条。已对DF4D、DF11、SS4、SS8、HXD3、CRH380A六型补充来源摘要及部分可核验技术字段（功率、最高速度、轴式/编组）；其余型号的详细参数继续核验。未确认字段留空或标待核验。"
+    },
+    "railLines": {
+      "count": 20,
+      "source": "Curated railway route directory",
+      "url": "https://www.china-railway.com.cn/",
+      "license": "Names and factual route descriptions; verify individual route details against official railway sources",
+      "note": "20 major high-speed, intercity and conventional railway corridors. This is a basic directory, not a complete national route inventory or real-time operating timetable."
     }
   }
 }
