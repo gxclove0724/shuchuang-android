@@ -66,7 +66,7 @@ function bureauForCity(city){
  for(const name in groups)if(groups[name].split(" ").includes(city))return name;
  return "铁路局归属待核实";
 }
-const data=(window.SC_RAIL_LINES||[]).map(x=>({type:"线路",title:x.name,detail:x.corridor+" · "+x.category,category:x.category})).concat((window.SC_RAIL_VEHICLES||[]).map(x=>({type:"车辆",title:x.name,detail:x.model+" · "+x.category+" · "+x.propulsion+" · "+x.manufacturer,vehicle:x,family:vehicleFamily(x)}))).concat((window.SC_RAIL_STATIONS||[]).map(x=>({type:"车站",title:x.name,detail:"中国铁路车站 · "+x.city+" · 站码 "+x.code,station:x,bureau:bureauForCity(x.city)})));
+const data=(window.SC_RAIL_LINES||[]).map(x=>({type:"线路",title:x.name,detail:x.corridor+" · "+x.category+" · "+(x.status||"待核验"),category:x.category,line:x})).concat((window.SC_RAIL_VEHICLES||[]).map(x=>({type:"车辆",title:x.name,detail:x.model+" · "+x.category+" · "+x.propulsion+" · "+x.manufacturer,vehicle:x,family:vehicleFamily(x)}))).concat((window.SC_RAIL_STATIONS||[]).map(x=>({type:"车站",title:x.name,detail:"中国铁路车站 · "+x.city+" · 站码 "+x.code,station:x,bureau:bureauForCity(x.city)})));
 let filter='线路',subFilter='全部',favorites=JSON.parse(localStorage.getItem('sc-favs')||'[]'),history=JSON.parse(localStorage.getItem('sc-history')||'[]'),favOnly=false;
 function catalogGroup(x){
  if(filter==="线路")return x.category||"其他线路";
