@@ -80,7 +80,7 @@ function renderRailCatalog(){
  }
  document.getElementById("rail-catalog-title").textContent=filter;
  document.getElementById("rail-catalog-count").textContent="共 "+matches.length+" 条";
- host.innerHTML=matches.length?matches.map(x=>'<article class="result" data-index="'+data.indexOf(x)+'"><span class="type">'+(filter==="车辆"?(vehicleProductionYears[x.vehicle?.id]||"待核验"):scEsc(x.type))+'</span><div class="resultmain"><h3>'+scEsc(x.title)+'</h3><p>'+scEsc(x.detail)+'</p></div></article>').join(""):'<div class="empty">当前没有可显示的资料。</div>';
+ host.innerHTML=matches.length?matches.map(x=>'<article class="result" data-index="'+data.indexOf(x)+'"><span class="type">'+(filter==="车辆"?(vehicleProductionYears[x.vehicle?.id]?"约"+vehicleProductionYears[x.vehicle.id]+"年":"量产年份待核验"):scEsc(x.type))+'</span><div class="resultmain"><h3>'+scEsc(x.title)+'</h3><p>'+scEsc(x.detail)+'</p></div></article>').join(""):'<div class="empty">当前没有可显示的资料。</div>';
  host.querySelectorAll("article").forEach(el=>el.addEventListener("click",()=>{const x=data[Number(el.dataset.index)];if(x.station)openStationDetail(x.station);else if(x.vehicle)openVehicleDetail(x.vehicle);}));
 }
 function openRailCatalog(kind){
@@ -94,7 +94,7 @@ function openRailCatalog(kind){
 }
 function closeRailCatalog(){document.getElementById("rail-catalog-page").hidden=true;document.getElementById("railway-app").hidden=false;window.scrollTo({top:0,behavior:"smooth"});}
 const vehicleProductionYears={SS1:1968,DF4:1969,DF2:1964,DF5:1974,DF7:1975,SS3:1978,DF8:1984,SS4:1985,SS6B:1990,DF11:1992,SS7:1992,SS8:1994,SS9:1998,CRH1:2007,CRH2:2007,CRH5:2007,HXD1:2006,HXD2:2006,HXD3:2008,CRH3:2008,CRH380A:2010,CRH380B:2011,CRH380C:2011,CRH380D:2012,CR400AF:2017,CR400BF:2017,CR300AF:2020,CR300BF:2020,CR200J:2018,CR450AF:2024,CR450BF:2024};
-function search(){const q=document.getElementById("q").value.trim();if(q){const kind=/车站/.test(q)?"车站":/车次|G\\d|D\\d|K\\d/.test(q)?"车次":/机车|动车|客车|货车|和谐|韶山|东风|复兴/.test(q)?"车辆":"线路";openRailCatalog(kind);if(kind!=="车次")renderRailCatalog();}}
+function search(){const q=document.getElementById("q").value.trim();if(q){const kind=/车站/.test(q)?"车站":/车次|G\d|D\d|K\d/.test(q)?"车次":/机车|动车|客车|货车|和谐|韶山|东风|复兴/.test(q)?"车辆":"线路";openRailCatalog(kind);if(kind!=="车次")renderRailCatalog();}}
 function setFilter(f,el){openRailCatalog(f);}
 function toggleFav(t){favorites=favorites.includes(t)?favorites.filter(x=>x!==t):[...favorites,t];localStorage.setItem('sc-favs',JSON.stringify(favorites));render();}
 function showFavorites(){openRailCatalog("车辆");}
@@ -132,7 +132,7 @@ function openVehicleDetail(v){
  document.getElementById("railway-app").hidden=true;document.getElementById("rail-catalog-page").hidden=true;document.getElementById("station-page").hidden=true;page.hidden=false;
  const family=vehicleFamily(v);
  const fields=[["型号",v.model],["车辆类别",v.category],["所属系列",family],["动力方式",v.propulsion],["制造/研制单位",v.manufacturer],["功率",v.powerKw?v.powerKw+" kW":"暂无可靠数据"],["最高速度",v.maxSpeedKmh?v.maxSpeedKmh+" km/h":"暂无可靠数据"],["轴式/编组",v.axleArrangement||"暂无可靠数据"]];
- host.innerHTML='<section class="vehicle-hero"><span class="eyebrow">ROLLING STOCK</span><h1>'+scEsc(v.name)+'</h1><p>'+scEsc(v.model)+' · '+scEsc(family)+'</p></section><section class="vehicle-photo-placeholder"><span>🚆</span><b>车辆图片</b><small>代投稿 · 图片征集入口后续开放</small></section><section class="vehicle-info-card"><h3>车辆基本信息</h3><div class="vehicle-data-grid">'+fields.map(x=>'<div class="vehicle-data-cell"><small>'+scEsc(x[0])+'</small><b>'+scEsc(x[1]||"暂无可靠数据")+'</b></div>').join("")+'</div></section>';
+ host.innerHTML='<section class="vehicle-hero"><span class="eyebrow">ROLLING STOCK</span><h1>'+scEsc(v.name)+'</h1><p>'+scEsc(v.model)+' · '+scEsc(family)+'</p></section><section class="vehicle-photo-placeholder"><span>🚆</span><b>机车图片</b><small>代投稿 · 图片征集入口后续开放</small></section><section class="vehicle-info-card"><h3>车辆基本信息</h3><div class="vehicle-data-grid">'+fields.map(x=>'<div class="vehicle-data-cell"><small>'+scEsc(x[0])+'</small><b>'+scEsc(x[1]||"暂无可靠数据")+'</b></div>').join("")+'</div></section>';
  window.scrollTo({top:0,behavior:"smooth"});page.classList.remove("screen-enter");void page.offsetWidth;page.classList.add("screen-enter");
 }
 function closeVehicleDetail(){document.getElementById("vehicle-page").hidden=true;document.getElementById("rail-catalog-page").hidden=false;filter="车辆";renderRailCatalog();window.scrollTo({top:0,behavior:"smooth"});}
