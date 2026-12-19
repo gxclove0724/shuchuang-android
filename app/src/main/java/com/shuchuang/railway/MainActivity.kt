@@ -164,7 +164,7 @@ class MainActivity : Activity() {
                     val payload = JSONObject.quote(result)
                     runOnUiThread { web.evaluateJavascript("window.onRailQueryResult($payload)", null) }
                 } catch (e: Exception) {
-                    val message = JSONObject.quote("12306 查询暂不可用：" + (e.message ?: "请稍后重试"))
+                    val message = JSONObject.quote("实时车次查询暂不可用：" + (e.message ?: "请稍后重试"))
                     runOnUiThread { web.evaluateJavascript("window.onRailQueryError($message)", null) }
                 }
             }
@@ -193,7 +193,7 @@ class MainActivity : Activity() {
                     val status = connection.responseCode
                     val stream = if (status in 200..299) connection.inputStream else connection.errorStream
                     val body = stream?.bufferedReader(Charsets.UTF_8)?.use { it.readText() } ?: ""
-                    if (status !in 200..299) throw IllegalStateException("12306 返回 HTTP $status")
+                    if (status !in 200..299) throw IllegalStateException("查询服务返回 HTTP $status")
                     return body
                 } finally {
                     connection.disconnect()
