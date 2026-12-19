@@ -92,4 +92,5 @@ window.SC_RAIL_VEHICLES = [
  {id:"G70",name:"中国铁路G70型罐车",model:"G70",category:"货车",propulsion:"待核验",manufacturer:"待核验",source:"https://zh.wikipedia.org/wiki/%E4%B8%AD%E5%9B%BD%E9%93%81%E8%B7%AFG70%E5%9E%8B%E7%BD%90%E8%BD%A6",verification:"型号目录收录；技术字段待核验"},
  {id:"NX70",name:"中国铁路NX70系列平车",model:"NX70",category:"货车",propulsion:"待核验",manufacturer:"待核验",source:"https://zh.wikipedia.org/wiki/%E4%B8%AD%E5%9B%BD%E9%93%81%E8%B7%AFNX70%E7%B3%BB%E5%88%97%E5%B9%B3%E8%BD%A6",verification:"型号目录收录；技术字段待核验"},
  {id:"DQ45",name:"中国铁路DQ45型钳夹车",model:"DQ45",category:"货车",propulsion:"待核验",manufacturer:"待核验",source:"https://zh.wikipedia.org/wiki/%E4%B8%AD%E5%9B%BD%E9%93%81%E8%B7%AFDQ45%E5%9E%8B%E9%92%B3%E5%A4%B9%E8%BD%A6",verification:"型号目录收录；技术字段待核验"},
+
 ];
