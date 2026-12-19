@@ -35,9 +35,9 @@
       "count": 88,
       "source": "Wikipedia vehicle model articles",
       "url": "https://zh.wikipedia.org/wiki/Category:%E4%B8%AD%E5%9B%BD%E9%93%81%E8%B7%AF%E6%9C%BA%E8%BD%A6",
-      "retrievedAt": "2026-12-19T15:29:48.933Z",
+      "retrievedAt": "2026-12-19T15:31:41.926Z",
       "license": "CC BY-SA 4.0 for article text; factual model names and classifications are separately identified",
-      "note": "车型目录共88条：首批26条含基础车型摘要；后续扩充62条型号条目，制造厂商、技术参数、具体改型及现役状态仍待权威资料逐项核验。每条保留相应维基百科条目链接。文章文字内容按CC BY-SA 4.0署名-相同方式共享要求处理；不可将未核验字段视为已确认技术数据。"
+      "note": "车型目录共88条。已对DF4D、DF11、SS4、SS8、HXD3、CRH380A六型补充来源摘要及部分可核验技术字段（功率、最高速度、轴式/编组）；其余型号的详细参数继续核验。未确认字段留空或标待核验。"
     }
   }
 }
