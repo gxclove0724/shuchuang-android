@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-19T15:28:20.050Z",
+  "generatedAt": "2026-12-20T00:00:00Z",
   "datasets": {
     "airports": {
       "count": 4134,
@@ -40,11 +40,11 @@
       "note": "车型目录共88条。已对DF4D、DF11、SS4、SS8、HXD3、CRH380A六型补充来源摘要及部分可核验技术字段（功率、最高速度、轴式/编组）；其余型号的详细参数继续核验。未确认字段留空或标待核验。"
     },
     "railLines": {
-      "count": 20,
-      "source": "Curated railway route directory",
+      "count": 329,
+      "source": "User-supplied railway line lists plus 20 previously curated directory records",
       "url": "https://www.china-railway.com.cn/",
-      "license": "Names and factual route descriptions; verify individual route details against official railway sources",
-      "note": "20 major high-speed, intercity and conventional railway corridors. This is a basic directory, not a complete national route inventory or real-time operating timetable."
+      "license": "Factual line names; no third-party route geometry or protected images imported",
+      "note": "329 distinct name records after exact-name deduplication: 164 classified as high-speed/passenger-dedicated/intercity/rapid, 164 conventional, and 1 classification conflict. This is an expanded working inventory, not a certified count of all Chinese railway lines. Route endpoints, mileage, operating status, opening dates and official classifications remain unverified unless separately sourced. User-supplied names are preserved; do not interpret inclusion as official confirmation."
     }
   }
 }
